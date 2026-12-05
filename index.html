@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYS7EM_YT — Descargas Oficiales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090d;
+      --surface: #111118;
+      --surface-hover: #161620;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 34, 51, 0.45);
+      --crimson: #ff2233;
+      --crimson-dark: #d91424;
+      --crimson-glow: rgba(255, 34, 51, 0.25);
+      --gold: #f5b942;
+      --gold-glow: rgba(245, 185, 66, 0.22);
+      --text: #f4f4f8;
+      --text-muted: #9494a8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Ambient top glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -180px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 680px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(255, 34, 51, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 9, 13, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2233, #7a0914);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 0 18px var(--crimson-glow);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .yt-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 34, 51, 0.16);
+      color: var(--crimson);
+      border: 1px solid rgba(255, 34, 51, 0.35);
+      text-transform: uppercase;
+    }
+
+    .btn-sub {
+      background: var(--crimson);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 18px var(--crimson-glow);
+    }
+
+    .btn-sub:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(255, 34, 51, 0.42);
+    }
+
+    /* Main Hero */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 46px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 34, 51, 0.1);
+      border: 1px solid rgba(255, 34, 51, 0.3);
+      color: #ff6b77;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 25%, #ff4d5a 70%, #ff2233 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* VIP Promo Banner (Above Channel Card) */
+    .vip-banner {
+      width: 100%;
+      max-width: 560px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(28, 22, 16, 0.92), rgba(24, 14, 18, 0.92));
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      box-shadow: 0 8px 28px var(--gold-glow);
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+      text-align: left;
+    }
+
+    .vip-banner:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 34px rgba(245, 185, 66, 0.34);
+    }
+
+    .vip-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .vip-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(245, 185, 66, 0.15);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .vip-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f5b942, #e09119);
+      color: #141005;
+      letter-spacing: 0.5px;
+    }
+
+    .vip-desc {
+      font-size: 13px;
+      color: #e5c687;
+      margin-top: 2px;
+    }
+
+    .vip-arrow {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .vip-banner:hover .vip-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Channel Widget */
+    .channel-card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 34px;
+      transition: border-color 0.2s ease;
+    }
+
+    .channel-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .channel-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .channel-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2233, #24090d);
+      border: 2px solid var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .channel-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .channel-handle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn-visit {
+      padding: 9px 15px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .btn-visit:hover {
+      background: rgba(255, 34, 51, 0.14);
+      border-color: var(--border-hover);
+      color: #fff;
+    }
+
+    /* Downloads Grid */
+    .downloads-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    /* Download Card */
+    .download-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.25s ease;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .download-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--crimson), transparent);
+    }
+
+    .download-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .file-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 34, 51, 0.12);
+      border: 1px solid rgba(255, 34, 51, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson);
+    }
+
+    .file-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .file-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .file-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .meta-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 10px;
+    }
+
+    .btn-download {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 26px var(--crimson-glow);
+      transition: all 0.2s ease;
+    }
+
+    .btn-download:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(255, 34, 51, 0.45);
+    }
+
+    @media (max-width: 520px) {
+      .channel-card, .vip-banner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn-visit {
+        width: 100%;
+        text-align: center;
+      }
+      .vip-arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="https://www.youtube.com/@sys7em_yt" target="_blank" rel="noopener noreferrer" class="brand">
+        <div class="brand-avatar">S7</div>
+        <div class="brand-name">
+          SYS7EM_YT
+          <span class="yt-pill">YouTube</span>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/@sys7em_yt?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn-sub">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        Suscribirse
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-badge">
+      <span class="status-dot"></span>
+      DESCARGAS OFICIALES DEL CANAL
+    </div>
+
+    <h1>Descargas y Herramientas</h1>
+    <p class="hero-sub">
+      Accede de forma rápida y directa a los archivos oficiales compartidos en el canal.
+    </p>
+
+    <!-- Banner VIP arriba del nombre del canal -->
+    <a href="https://soylogan.vercel.app/" target="_blank" rel="noopener noreferrer" class="vip-banner">
+      <div class="vip-left">
+        <div class="vip-icon">👑</div>
+        <div>
+          <div class="vip-title">
+            ¿Quieres la máxima potencia?
+            <span class="vip-tag">VIP</span>
+          </div>
+          <div class="vip-desc">Adquiere un panel VIP aquí →</div>
+        </div>
+      </div>
+      <span class="vip-arrow">↗</span>
+    </a>
+
+    <!-- Tarjeta del canal de YouTube -->
+    <div class="channel-card">
+      <div class="channel-info">
+        <div class="channel-avatar">S7</div>
+        <div>
+          <div class="channel-title">SYS7EM_YT</div>
+          <div class="channel-handle">@sys7em_yt • Canal Oficial</div>
+        </div>
+      </div>
+      <a href="https://www.youtube.com/@sys7em_yt" target="_blank" rel="noopener noreferrer" class="btn-visit">
+        Visitar Canal ↗
+      </a>
+    </div>
+
+    <!-- Cuadrícula de descargas (MediaFire) -->
+    <div class="downloads-grid">
+      <!-- Archivo 1 -->
+      <article class="download-card">
+        <div>
+          <div class="card-top">
+            <div class="file-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <span class="file-badge">Archivo Oficial • .ZIP</span>
+          </div>
+
+          <h2 class="file-title">🎄 REGEDIT SENSI 🎄</h2>
+          <p class="file-desc">
+            Paquete oficial de configuración Regedit Sensi listo para descargar directamente desde MediaFire.
+          </p>
+        </div>
+
+        <div>
+          <div class="file-meta">
+            <span class="meta-chip">Servidor: MediaFire</span>
+            <span class="meta-chip">Formato: ZIP</span>
+            <span class="meta-chip">Enlace Directo</span>
+          </div>
+
+          <a
+            href="https://www.mediafire.com/file/kruzm419foz3apv/%25F0%259F%258E%2584%25F0%259D%2590%2591%25F0%259D%2590%2584%25F0%259D%2590%2586%25F0%259D%2590%2584%25F0%259D%2590%2583%25F0%259D%2590%2588%25F0%259D%2590%2593_%25F0%259D%2590%2592%25F0%259D%2590%2584%25F0%259D%2590%258D%25F0%259D%2590%2592%25F0%259D%2590%2588%25F0%259F%258E%2584.zip/file"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-download"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Descargar Regedit Sensi
+          </a>
+        </div>
+      </article>
+
+      <!-- Archivo 2 -->
+      <article class="download-card">
+        <div>
+          <div class="card-top">
+            <div class="file-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <span class="file-badge">Archivo Oficial • .ZIP</span>
+          </div>
+
+          <h2 class="file-title">REGEDIT DATA</h2>
+          <p class="file-desc">
+            Paquete complementario REGEDIT_DATA listo para descargar directamente desde MediaFire.
+          </p>
+        </div>
+
+        <div>
+          <div class="file-meta">
+            <span class="meta-chip">Servidor: MediaFire</span>
+            <span class="meta-chip">Formato: ZIP</span>
+            <span class="meta-chip">Enlace Directo</span>
+          </div>
+
+          <a
+            href="https://www.mediafire.com/file/9j1tcznpawmm6ax/REGEDIT_DATA.zip/file"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-download"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Descargar Regedit Data
+          </a>
+        </div>
+      </article>
+
+      <!-- Archivo 3 -->
+      <article class="download-card">
+        <div>
+          <div class="card-top">
+            <div class="file-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </div>
+            <span class="file-badge">Especial Sorteo • .ZIP</span>
+          </div>
+
+          <h2 class="file-title">💎 AIMBOT IA SORTEO 💎</h2>
+          <p class="file-desc">
+            Edición especial AIMBOT_IA_SORTEO lista para descargar directamente desde MediaFire.
+          </p>
+        </div>
+
+        <div>
+          <div class="file-meta">
+            <span class="meta-chip">Servidor: MediaFire</span>
+            <span class="meta-chip">Formato: ZIP</span>
+            <span class="meta-chip">Enlace Directo</span>
+          </div>
+
+          <a
+            href="https://www.mediafire.com/file/yophuztdtbkvld5/%25F0%259F%2592%258E_AIMBOT_IA_SORTEO_%25F0%259F%2592%258E.zip/file"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-download"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Descargar Aimbot IA Sorteo
+          </a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+</body>
+</html>
